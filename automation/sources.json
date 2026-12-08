@@ -1,0 +1,211 @@
+[
+  {
+    "id": "kolejo-izmir",
+    "kind": "discovery",
+    "url": "https://kolejo.com/bursluluk-sinavlari/izmir"
+  },
+  {
+    "id": "okulcom",
+    "kind": "discovery",
+    "url": "https://okul.com.tr/bursluluk-sinavi"
+  },
+  {
+    "id": "ozelokul",
+    "kind": "discovery",
+    "url": "https://ozelokul.com/burs-sinavi-takvimi"
+  },
+  {
+    "id": "tani",
+    "kind": "official",
+    "url": "https://www.tanikoleji.com/burs",
+    "campus": [
+      "tani"
+    ],
+    "gates": [
+      "tani koleji",
+      "cigli",
+      "4\\s*,\\s*5\\s*,\\s*6\\s+ve\\s+7\\.\\s*sinif"
+    ],
+    "rules": {
+      "examDates": "tani koleji bursluluk sinavi\\s+{D}"
+    }
+  },
+  {
+    "id": "gelisim",
+    "kind": "official",
+    "url": "https://gelisim.k12.tr/TR/32/1016/GELISIM-KOLEJI-BURSLULUK-BASVURULARI.htm",
+    "campus": [
+      "gelisim"
+    ],
+    "gates": [
+      "ulukent kampusu",
+      "4\\.\\s+ve\\s+8\\.\\s*sinif"
+    ],
+    "rules": {
+      "examDates": "2027 bursluluk sinavi\\s+{D}",
+      "deadline": "basvuru donemi\\s+1 aralik 2026\\s*[-–—]\\s*{D}"
+    }
+  },
+  {
+    "id": "izbilim-ek",
+    "kind": "official",
+    "url": "https://www.izbilimkoleji.k12.tr/burs/egekentburs/aciklama.asp",
+    "campus": [
+      "izbilim"
+    ],
+    "gates": [
+      "egekent",
+      "4\\s*\\.?\\s*,\\s*5\\s*\\.?\\s*,\\s*6"
+    ],
+    "rules": {
+      "examDates": "sinav tarihi\\s*:\\s*{D}"
+    }
+  },
+  {
+    "id": "egev",
+    "kind": "official",
+    "url": "https://egev.k12.tr/portfolio/egev-2027-bursluluk-sinavi-basvurulari-basladi/",
+    "campus": [
+      "egev-g",
+      "egev-m"
+    ],
+    "gates": [
+      "2027-2028 egitim ve ogretim yilinda",
+      "5\\s*\\.\\s*6\\s*\\.\\s*7"
+    ],
+    "rules": {
+      "examDates": "{D}\\s+sabah",
+      "deadline": "sinav son basvuru tarihi\\s+{D}"
+    },
+    "scopes": [
+      "bursluluk sinavi gaziemir kampusu(.{35,400}?)olarak gerceklesecektir",
+      "bursluluk sinavi menderes kampusu(.{35,400}?)olarak gerceklesecektir"
+    ],
+    "combineExamMatches": true
+  },
+  {
+    "id": "gokkusagi",
+    "kind": "official",
+    "url": "https://gokkusagi.k12.tr/bursluluk-sinavi",
+    "campus": [
+      "gokkusagi"
+    ],
+    "gates": [
+      "cigli",
+      "4\\s*[-–—]\\s*11"
+    ],
+    "rules": {
+      "examDates": "sinav tarihi\\s+{D}\\s+cumartesi",
+      "deadline": "son basvuru tarihi\\s+{D}"
+    }
+  },
+  {
+    "id": "ugur-narlidere",
+    "kind": "official",
+    "url": "https://ugurokullari.k12.tr/izmir-narlidere-ugur-okullari-kampusu/haberler-ve-duyurular/ugur-okullari-bursluluk-sinavi",
+    "review": "Resmî kampüs sayfasındaki zincir duyurusu; Narlıdere 4. sınıf oturumu teyitsiz."
+  },
+  {
+    "id": "ugur-bornova",
+    "kind": "official",
+    "url": "https://ugurokullari.k12.tr/izmir-bornova-ugur-anadolu-lisesi/haberler-ve-duyurular"
+  },
+  {
+    "id": "ugur-gaziemir",
+    "kind": "official",
+    "url": "https://ugurokullari.k12.tr/izmir-gaziemir-ugur-okullari-kampusu/haberler-ve-duyurular/"
+  },
+  {
+    "id": "ugur-guzelbahce",
+    "kind": "official",
+    "url": "https://ugurokullari.k12.tr/izmir-guzelbahce-ugur-ilkokulu/haberler-ve-duyurular/"
+  },
+  {
+    "id": "ugur-kosullar",
+    "kind": "official",
+    "url": "https://www.ubsbilgi.ugurokullari.k12.tr/sinav-bilgileri"
+  },
+  {
+    "id": "izfen",
+    "kind": "official",
+    "url": "https://www.izfenkoleji.com/bursluluk-sinavi-kayit"
+  },
+  {
+    "id": "sinav-izmir",
+    "kind": "official",
+    "url": "https://sinavizmir.com/tr/bursluluk-sinavi/"
+  },
+  {
+    "id": "radikal-buca",
+    "kind": "official",
+    "url": "https://radikalokullari.k12.tr/subeler/izmir-buca/duyurular/ro-bursluluk-sinavi-on-basvurulari-acildi"
+  },
+  {
+    "id": "yom",
+    "kind": "official",
+    "url": "https://yenilikciogrenme.k12.tr/bursluluk-sinavi/",
+    "campus": [
+      "yom-guzelbahce"
+    ],
+    "gates": [
+      "izmir guzelbahce yerleskesi",
+      "4\\s*,\\s*5\\s*,\\s*6\\s+ve\\s+7\\.\\s*sinif"
+    ],
+    "rules": {
+      "examDates": "sinav tarihi\\s+{D}\\s+cumartesi"
+    },
+    "secondDayRule": "sinav tarihi\\s+[0-3]?\\d\\s+ocak\\s+2027\\s+cumartesi\\s+{D}\\s+pazar"
+  },
+  {
+    "id": "rota",
+    "kind": "official",
+    "url": "https://www.rotakoleji.com/haber-ve-duyurular/rota-koleji-bursluluk-sinavi-rbs-2027"
+  },
+  {
+    "id": "fen-aliaga",
+    "kind": "official",
+    "url": "https://fenbilimlerialiaga.k12.tr/aliaga-fen-bilimleri-okullari-2027-2028-bursluluk-sinavi-basvurulari-basliyor/"
+  },
+  {
+    "id": "doga",
+    "kind": "official",
+    "url": "https://www.dogakoleji.k12.tr/"
+  },
+  {
+    "id": "gulcan",
+    "kind": "official",
+    "url": "https://www.gulcankurtegitim.com.tr/bursluluk.php"
+  },
+  {
+    "id": "delta",
+    "url": "https://www.deltakoleji.com.tr/bursluluk-sinavi/",
+    "kind": "official",
+    "campus": [
+      "delta"
+    ],
+    "gates": [
+      "karabaglar/izmir",
+      "4,\\s*5,\\s*6"
+    ],
+    "rules": {
+      "examDates": "sinav tarihi ve saatleri\\s*:\\s*{D}\\s+cumartesi"
+    },
+    "secondDayRule": "{D}\\s+pazar\\s+1\\.\\s*oturum"
+  },
+  {
+    "id": "izmir-sehir-kesif",
+    "url": "https://okul.com.tr/bursluluk-sinavi/izmir-sehir-koleji-bursluluk-sinavi-979",
+    "kind": "discovery"
+  },
+  {
+    "id": "bilimsev-kesif",
+    "url": "https://okul.com.tr/bursluluk-sinavi/bilimsev-koleji-kabul-ve-bursluluk-sinavi-399",
+    "kind": "discovery"
+  },
+  {
+    "id": "radikal-konak",
+    "kind": "official",
+    "url": "https://radikalokullari.k12.tr/subeler/izmir-konak/duyurular/ro-bursluluk-sinavi-kapsami-ve-soru-sayilari-aciklandi",
+    "review": "Zincir duyurusu, Konak 4. sınıf seçim ekranı ve ücret teyitsiz."
+  }
+]
