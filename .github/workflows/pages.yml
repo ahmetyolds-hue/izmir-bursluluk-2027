@@ -1,22 +1,59 @@
-name: İzmir bursluluk panelini yayımla
+name: İzmir bursluluk paneli
 
 on:
   push:
     branches: [main]
-    paths: [index.html, '.github/workflows/pages.yml']
+    paths: [index.html, 'automation/**', '.github/workflows/pages.yml']
+  schedule:
+    - cron: '0 0 * * *'
+      timezone: Europe/Istanbul
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: Resmî okul kaynaklarını yeniden tara
+        type: boolean
+        default: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: izmir-bursluluk-pages
   cancel-in-progress: false
 
 jobs:
+  refresh:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.refresh)
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      commit: ${{ steps.snapshot.outputs.commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Tara ve yalnız doğrulanmış tarihleri işle
+        run: |
+          python3 automation/collector.py --config automation/sources.json --db "$RUNNER_TEMP/izmir.sqlite" --feed "$RUNNER_TEMP/izmir-feed.json"
+          node automation/merge-public.cjs "$RUNNER_TEMP/izmir-feed.json"
+      - name: Sağlam veri sürümünü sakla
+        id: snapshot
+        run: |
+          if ! git diff --quiet -- index.html; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Gece kaynak kontrolü: İzmir 2027' -- index.html
+            git push origin HEAD:main
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: refresh
+    if: always() && !cancelled() && (needs.refresh.result == 'success' || needs.refresh.result == 'skipped')
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -24,9 +61,23 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare public files only
+        with:
+          ref: ${{ needs.refresh.outputs.commit || github.sha }}
+          persist-credentials: false
+      - name: Validate and stage public page
         run: |
-          test -s index.html
+          node <<'JS'
+          const a = require('node:assert/strict');
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const html = fs.readFileSync('index.html', 'utf8');
+          a.ok(html.includes('izmir-bursluluk-2027-public-v1'));
+          a.ok(!/Can’ın bursluluk paneli|Ahmet|Yoldaş|file:\/\//.test(html));
+          const data = JSON.parse(html.match(/^const DATA=(\[[^\r\n]*\]);\r?$/m)[1]);
+          a.ok(data.length >= 62 && new Set(data.map(row => row.id)).size === data.length);
+          a.ok(data.every(row => !row.status && !row.note && !row.planned));
+          new vm.Script(html.match(/<script>([\s\S]+)<\/script>/)[1]);
+          JS
           mkdir -p _site
           cp index.html _site/
       - uses: actions/configure-pages@v5
